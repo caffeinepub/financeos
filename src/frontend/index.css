@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* FinanceOS Light Theme - Deep Teal + Warm Slate */
+    --background: 0.97 0.005 220;
+    --foreground: 0.18 0.02 250;
+
+    --card: 1 0 0;
+    --card-foreground: 0.18 0.02 250;
+
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0.02 250;
+
+    --primary: 0.35 0.12 220;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.93 0.01 220;
+    --secondary-foreground: 0.28 0.06 220;
+
+    --muted: 0.94 0.008 220;
+    --muted-foreground: 0.5 0.03 220;
+
+    --accent: 0.92 0.015 220;
+    --accent-foreground: 0.28 0.06 220;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.88 0.012 220;
+    --input: 0.88 0.012 220;
+    --ring: 0.35 0.12 220;
+
+    /* Semantic colors */
+    --success: 0.55 0.16 145;
+    --success-foreground: 0.98 0 0;
+    --warning: 0.72 0.18 75;
+    --warning-foreground: 0.18 0.02 250;
+    --info: 0.5 0.14 230;
+    --info-foreground: 0.98 0 0;
+
+    /* Charts */
+    --chart-1: 0.55 0.16 145;
+    --chart-2: 0.55 0.18 225;
+    --chart-3: 0.72 0.18 75;
+    --chart-4: 0.55 0.22 25;
+    --chart-5: 0.65 0.18 290;
+
+    /* Sidebar */
+    --sidebar: 0.22 0.03 240;
+    --sidebar-foreground: 0.92 0.008 220;
+    --sidebar-primary: 0.65 0.16 195;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.3 0.04 240;
+    --sidebar-accent-foreground: 0.92 0.008 220;
+    --sidebar-border: 0.3 0.04 240;
+    --sidebar-ring: 0.65 0.16 195;
+  }
+
+  .dark {
+    --background: 0.12 0.018 240;
+    --foreground: 0.92 0.008 220;
+
+    --card: 0.16 0.02 240;
+    --card-foreground: 0.92 0.008 220;
+
+    --popover: 0.18 0.022 240;
+    --popover-foreground: 0.92 0.008 220;
+
+    --primary: 0.65 0.16 195;
+    --primary-foreground: 0.12 0.018 240;
+
+    --secondary: 0.22 0.03 240;
+    --secondary-foreground: 0.82 0.012 220;
+
+    --muted: 0.2 0.025 240;
+    --muted-foreground: 0.58 0.025 230;
+
+    --accent: 0.22 0.03 240;
+    --accent-foreground: 0.85 0.01 220;
+
+    --destructive: 0.65 0.22 22;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.26 0.03 240;
+    --input: 0.24 0.028 240;
+    --ring: 0.65 0.16 195;
+
+    /* Semantic colors dark */
+    --success: 0.6 0.18 145;
+    --success-foreground: 0.12 0.018 240;
+    --warning: 0.75 0.18 75;
+    --warning-foreground: 0.12 0.018 240;
+    --info: 0.55 0.16 230;
+    --info-foreground: 0.98 0 0;
+
+    /* Charts dark */
+    --chart-1: 0.62 0.18 145;
+    --chart-2: 0.6 0.2 225;
+    --chart-3: 0.75 0.18 75;
+    --chart-4: 0.62 0.22 22;
+    --chart-5: 0.68 0.2 290;
+
+    /* Sidebar dark */
+    --sidebar: 0.1 0.015 240;
+    --sidebar-foreground: 0.88 0.01 220;
+    --sidebar-primary: 0.65 0.16 195;
+    --sidebar-primary-foreground: 0.12 0.018 240;
+    --sidebar-accent: 0.18 0.025 240;
+    --sidebar-accent-foreground: 0.88 0.01 220;
+    --sidebar-border: 0.2 0.025 240;
+    --sidebar-ring: 0.65 0.16 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  code, kbd, pre, .font-mono {
+    font-family: 'DM Mono', 'Fira Code', monospace;
+  }
+}
+
+@layer utilities {
+  .text-success { color: oklch(var(--success)); }
+  .text-warning { color: oklch(var(--warning)); }
+  .text-info { color: oklch(var(--info)); }
+  .bg-success { background-color: oklch(var(--success)); }
+  .bg-success\/10 { background-color: oklch(var(--success) / 0.1); }
+  .bg-success\/20 { background-color: oklch(var(--success) / 0.2); }
+  .bg-warning { background-color: oklch(var(--warning)); }
+  .bg-warning\/10 { background-color: oklch(var(--warning) / 0.1); }
+  .bg-warning\/20 { background-color: oklch(var(--warning) / 0.2); }
+  .bg-destructive\/10 { background-color: oklch(var(--destructive) / 0.1); }
+  .bg-destructive\/20 { background-color: oklch(var(--destructive) / 0.2); }
+  .bg-info\/10 { background-color: oklch(var(--info) / 0.1); }
+  .border-success { border-color: oklch(var(--success)); }
+  .border-warning { border-color: oklch(var(--warning)); }
+
+  .scrollbar-thin::-webkit-scrollbar { width: 4px; height: 4px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: oklch(var(--border)); border-radius: 2px; }
+
+  .finance-card {
+    @apply bg-card rounded-xl border border-border shadow-sm;
+  }
+
+  .stat-card {
+    @apply bg-card rounded-xl border border-border p-5 shadow-sm;
+  }
+
+  .page-title {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+
+  .section-title {
+    @apply text-sm font-medium text-muted-foreground uppercase tracking-wider;
+  }
+
+  .amount-positive { @apply text-success font-medium; }
+  .amount-negative { color: oklch(var(--destructive)); @apply font-medium; }
+  .amount-neutral { @apply text-foreground font-medium; }
+}
